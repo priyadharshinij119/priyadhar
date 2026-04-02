@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Calculator</title>
+
+<style>
+body {
+    background: #f0f0f0;
+    font-family: Arial;
+    text-align: center;
+}
+
+.box {
+    background: #ffffff;
+    width: 250px;
+    padding: 20px;
+    margin: 100px auto;
+    border: 1px solid #ccc;
+}
+
+input, select, button {
+    width: 90%;
+    padding: 8px;
+    margin: 5px;
+}
+
+button {
+    background: #4CAF50;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h3>Calculator</h3>
+
+<input type="number" id="a" placeholder="First number">
+<input type="number" id="b" placeholder="Second number">
+
+<select id="op">
+<option value="+">Add</option>
+<option value="-">Subtract</option>
+<option value="*">Multiply</option>
+<option value="/">Divide</option>
+</select>
+
+<button onclick="calc()">Calculate</button>
+
+<p id="result"></p>
+</div>
+
+<script>
+function calc() {
+    var a = document.getElementById("a").value;
+    var b = document.getElementById("b").value;
+    var op = document.getElementById("op").value;
+    var res;
+
+    a = Number(a);
+    b = Number(b);
+
+    if(op == "+") {
+        res = a + b;
+    }
+    else if(op == "-") {
+        res = a - b;
+    }
+    else if(op == "*") {
+        res = a * b;
+    }
+    else if(op == "/") {
+        res = a / b;
+    }
+
+    document.getElementById("result").innerHTML = "Result: " + res;
+}
+</script>
+
+</body>
+</html>
+    
